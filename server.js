@@ -6,10 +6,6 @@ app.set("view engine", "ejs");
 
 const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
-});
-
 
 const employees = [
     {
@@ -102,7 +98,9 @@ function teamPageTracker(req, res, next) {
     next();
 }
 
-
+app.get("/", (req, res) => {
+    res.redirect("/home");
+});
 
 function escapeHTML(value) {
     return String(value)
@@ -421,8 +419,8 @@ app.get("/help", (req, res) => {
     res.send("If you are having issues pls go to the help.")
 });
 
-app.listen(PORT, (req,  res) => {
-  console.log(`Nexora server running at http://localhost:${PORT}`);
+app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
 });
 
 //app.get("/test-error", (req, res, next) => {
@@ -441,3 +439,7 @@ app.use((err, req, res, next) => {
   res.status(500).render('500');
 });
 
+app.use((err, req, res, next) => {
+    console.error(err);
+    res.status(500).render("500", { pageTitle: "Server Error" });
+});
