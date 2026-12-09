@@ -84,6 +84,7 @@ app.use(requestLogger);
 function managementAnnouncement(req, res, next) {
     res.locals.announcement =
         "I hope everyone is having a great nexGOODRA day!.";
+    res.locals.activePage = "";
 
     next();
 }
