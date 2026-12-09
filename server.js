@@ -434,10 +434,7 @@ app.use((req, res) => {
     });
 });
 
-app.use((err, req, res, next) => {
-  console.error(err);
-  res.status(500).render('500');
-});
+
 
 app.use((err, req, res, next) => {
     console.error(err);
