@@ -83,7 +83,7 @@ app.use(requestLogger);
 
 function managementAnnouncement(req, res, next) {
     res.locals.announcement =
-        "I hope everyone is having a great nexGOODRA day!.";
+        "Through strategically optimized digital accessibility, Nexora has successfully reduced the physical proximity requirements of global innovation.";
     res.locals.activePage = "";
 
     next();
