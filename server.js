@@ -437,14 +437,7 @@ app.use((req, res) => {
 });
 
 app.use((err, req, res, next) => {
-    console.error("[Nexora Error]", err);
-
-    if (res.headersSent) {
-        return next(err);
-    }
-
-    res.status(500).render("500", {
-        pageTitle: "Something Went Wrong"
-    });
+  console.error(err);
+  res.status(500).render('500');
 });
 
